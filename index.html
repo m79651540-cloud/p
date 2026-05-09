@@ -1,0 +1,468 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.portal{display:flex;height:600px;background:var(--color-background-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;border:0.5px solid var(--color-border-tertiary)}
+.sidebar{width:220px;background:var(--color-background-primary);border-right:0.5px solid var(--color-border-tertiary);display:flex;flex-direction:column;flex-shrink:0}
+.logo-area{padding:20px 16px 16px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.logo-badge{display:flex;align-items:center;gap:10px}
+.logo-icon{width:36px;height:36px;border-radius:8px;background:#1D9E75;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:13px;color:#fff}
+.logo-text{font-size:13px;font-weight:500;color:var(--color-text-primary);line-height:1.3}
+.logo-sub{font-size:11px;color:var(--color-text-secondary)}
+.nav{flex:1;padding:12px 8px;display:flex;flex-direction:column;gap:2px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--border-radius-md);cursor:pointer;font-size:13px;color:var(--color-text-secondary);transition:all 0.15s}
+.nav-item:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.nav-item.active{background:#E1F5EE;color:#0F6E56;font-weight:500}
+.nav-icon{width:16px;height:16px;opacity:0.7;flex-shrink:0}
+.nav-item.active .nav-icon{opacity:1}
+.nav-section{font-size:10px;color:var(--color-text-tertiary);padding:8px 10px 4px;text-transform:uppercase;letter-spacing:0.05em;margin-top:8px}
+.user-area{padding:12px;border-top:0.5px solid var(--color-border-tertiary)}
+.user-card{display:flex;align-items:center;gap:10px}
+.avatar{width:32px;height:32px;border-radius:50%;background:#1D9E75;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;color:#fff;flex-shrink:0}
+.user-name{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.user-id{font-size:11px;color:var(--color-text-secondary)}
+.main{flex:1;overflow-y:auto;display:flex;flex-direction:column}
+.topbar{padding:16px 20px;background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.page-title{font-size:15px;font-weight:500;color:var(--color-text-primary)}
+.page-sub{font-size:12px;color:var(--color-text-secondary);margin-top:2px}
+.notif-btn{padding:6px 12px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:transparent;font-size:12px;color:var(--color-text-secondary);cursor:pointer;display:flex;align-items:center;gap:6px}
+.notif-dot{width:7px;height:7px;background:#E24B4A;border-radius:50%}
+.content{padding:20px;flex:1}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+.stat-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:14px}
+.stat-label{font-size:11px;color:var(--color-text-secondary);margin-bottom:6px}
+.stat-val{font-size:22px;font-weight:500;color:var(--color-text-primary);line-height:1}
+.stat-change{font-size:11px;margin-top:4px}
+.stat-up{color:#0F6E56}
+.stat-dn{color:#A32D2D}
+.two-col{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-bottom:20px}
+.card{background:var(--color-background-primary);border-radius:var(--border-radius-lg);border:0.5px solid var(--color-border-tertiary);padding:16px}
+.card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.card-title{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.card-link{font-size:12px;color:#1D9E75;cursor:pointer}
+.course-row{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.course-row:last-child{border-bottom:none;padding-bottom:0}
+.course-icon{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;flex-shrink:0}
+.ci-green{background:#E1F5EE;color:#0F6E56}
+.ci-blue{background:#E6F1FB;color:#185FA5}
+.ci-amber{background:#FAEEDA;color:#854F0B}
+.ci-purple{background:#EEEDFE;color:#534AB7}
+.course-info{flex:1;min-width:0}
+.course-name{font-size:12px;font-weight:500;color:var(--color-text-primary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.course-meta{font-size:11px;color:var(--color-text-secondary)}
+.progress-wrap{width:60px}
+.progress-bar{height:4px;background:var(--color-border-tertiary);border-radius:2px;overflow:hidden}
+.progress-fill{height:100%;border-radius:2px;background:#1D9E75}
+.progress-pct{font-size:10px;color:var(--color-text-secondary);text-align:right;margin-top:2px}
+.attend-list{display:flex;flex-direction:column;gap:8px}
+.attend-row{display:flex;align-items:center;justify-content:space-between;font-size:12px}
+.attend-name{color:var(--color-text-primary)}
+.attend-bar-wrap{flex:1;margin:0 10px;height:4px;background:var(--color-border-tertiary);border-radius:2px}
+.attend-fill{height:100%;border-radius:2px}
+.attend-pct{font-size:11px;font-weight:500;width:30px;text-align:right}
+.good{background:#1D9E75}
+.warn{background:#EF9F27}
+.bad{background:#E24B4A}
+.good-t{color:#0F6E56}
+.warn-t{color:#854F0B}
+.bad-t{color:#A32D2D}
+.announce{display:flex;flex-direction:column;gap:8px}
+.ann-item{display:flex;gap:10px;padding:8px;background:var(--color-background-secondary);border-radius:var(--border-radius-md)}
+.ann-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.ann-text{font-size:12px;color:var(--color-text-primary);line-height:1.5}
+.ann-date{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.schedule{display:flex;flex-direction:column;gap:6px}
+.sch-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-tertiary)}
+.sch-time{font-size:11px;color:var(--color-text-secondary);width:70px;flex-shrink:0}
+.sch-name{font-size:12px;font-weight:500;color:var(--color-text-primary);flex:1}
+.sch-room{font-size:11px;color:var(--color-text-secondary)}
+.sch-badge{font-size:10px;padding:2px 8px;border-radius:10px}
+.live-badge{background:#E1F5EE;color:#0F6E56}
+.next-badge{background:#E6F1FB;color:#185FA5}
+.tab-bar{display:flex;gap:2px;padding:0 20px;background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);flex-shrink:0}
+.tab{padding:10px 14px;font-size:12px;color:var(--color-text-secondary);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-0.5px}
+.tab.active-tab{color:#0F6E56;border-bottom-color:#1D9E75;font-weight:500}
+</style>
+
+<h2 class="sr-only">SMIT Student Portal — Dashboard showing courses, attendance, schedule, and announcements</h2>
+
+<div class="portal">
+  <div class="sidebar">
+    <div class="logo-area">
+      <div class="logo-badge">
+        <div class="logo-icon">SM</div>
+        <div>
+          <div class="logo-text">SMIT Portal</div>
+          <div class="logo-sub">Saylani Welfare</div>
+        </div>
+      </div>
+    </div>
+    <div class="nav">
+      <div class="nav-section">Main</div>
+      <div class="nav-item active" onclick="switchPage('dashboard')">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="6" height="6" rx="1.5" fill="currentColor"/><rect x="9" y="1" width="6" height="6" rx="1.5" fill="currentColor" opacity="0.5"/><rect x="1" y="9" width="6" height="6" rx="1.5" fill="currentColor" opacity="0.5"/><rect x="9" y="9" width="6" height="6" rx="1.5" fill="currentColor" opacity="0.3"/></svg>
+        Dashboard
+      </div>
+      <div class="nav-item" onclick="switchPage('courses')">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M2 3h12M2 6h12M2 9h8M2 12h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        My Courses
+      </div>
+      <div class="nav-item" onclick="switchPage('attendance')">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><rect x="2" y="3" width="12" height="11" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M5 3V1.5M11 3V1.5M2 7h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Attendance
+      </div>
+      <div class="nav-item" onclick="switchPage('results')">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M3 13L6 9l3 2 4-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Results
+      </div>
+      <div class="nav-section">Resources</div>
+      <div class="nav-item" onclick="switchPage('assignments')">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><rect x="3" y="1" width="10" height="14" rx="1.5" stroke="currentColor" stroke-width="1.5"/><path d="M6 5h4M6 8h4M6 11h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Assignments
+      </div>
+      <div class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v4l2.5 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        Schedule
+      </div>
+      <div class="nav-item">
+        <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13z" stroke="currentColor" stroke-width="1.5"/><path d="M8 5v3.5l2 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        ID Card
+      </div>
+    </div>
+    <div class="user-area">
+      <div class="user-card">
+        <div class="avatar">AK</div>
+        <div>
+          <div class="user-name">Ali Khan</div>
+          <div class="user-id">SMIT-2025-1847</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main" id="main-area">
+    <div class="topbar">
+      <div>
+        <div class="page-title" id="page-title">Dashboard</div>
+        <div class="page-sub">Welcome back, Ali! Today is Sunday, 19 April 2026</div>
+      </div>
+      <button class="notif-btn">
+        <div class="notif-dot"></div> 3 Notifications
+      </button>
+    </div>
+
+    <div class="tab-bar">
+      <div class="tab active-tab">Overview</div>
+      <div class="tab">Activity</div>
+      <div class="tab">Announcements</div>
+    </div>
+
+    <div class="content" id="page-content">
+      <!-- DASHBOARD PAGE -->
+      <div id="page-dashboard">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Attendance</div>
+            <div class="stat-val">87%</div>
+            <div class="stat-change stat-up">▲ Good standing</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Courses Enrolled</div>
+            <div class="stat-val">4</div>
+            <div class="stat-change" style="color:var(--color-text-secondary)">Semester 2</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Assignments Due</div>
+            <div class="stat-val">3</div>
+            <div class="stat-change stat-dn">2 this week</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">GPA / CGPA</div>
+            <div class="stat-val">3.6</div>
+            <div class="stat-change stat-up">▲ Top 15%</div>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">My Courses</div>
+              <div class="card-link" onclick="switchPage('courses')">View all</div>
+            </div>
+            <div class="course-row">
+              <div class="course-icon ci-green">WD</div>
+              <div class="course-info">
+                <div class="course-name">Web Development</div>
+                <div class="course-meta">Sir Hassan • Mon/Wed 9AM</div>
+              </div>
+              <div class="progress-wrap">
+                <div class="progress-bar"><div class="progress-fill" style="width:72%"></div></div>
+                <div class="progress-pct">72%</div>
+              </div>
+            </div>
+            <div class="course-row">
+              <div class="course-icon ci-purple">PY</div>
+              <div class="course-info">
+                <div class="course-name">Python Programming</div>
+                <div class="course-meta">Sir Bilal • Tue/Thu 11AM</div>
+              </div>
+              <div class="progress-wrap">
+                <div class="progress-bar"><div class="progress-fill" style="width:58%;background:#7F77DD"></div></div>
+                <div class="progress-pct">58%</div>
+              </div>
+            </div>
+            <div class="course-row">
+              <div class="course-icon ci-blue">UI</div>
+              <div class="course-info">
+                <div class="course-name">UI/UX Design</div>
+                <div class="course-meta">Ma'am Sana • Fri 10AM</div>
+              </div>
+              <div class="progress-wrap">
+                <div class="progress-bar"><div class="progress-fill" style="width:85%;background:#378ADD"></div></div>
+                <div class="progress-pct">85%</div>
+              </div>
+            </div>
+            <div class="course-row">
+              <div class="course-icon ci-amber">DB</div>
+              <div class="course-info">
+                <div class="course-name">Database Systems</div>
+                <div class="course-meta">Sir Kamran • Sat 9AM</div>
+              </div>
+              <div class="progress-wrap">
+                <div class="progress-bar"><div class="progress-fill" style="width:45%;background:#EF9F27"></div></div>
+                <div class="progress-pct">45%</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title">Today's Schedule</div>
+                <div class="card-link">Sunday</div>
+              </div>
+              <div class="schedule">
+                <div class="sch-row" style="background:var(--color-background-secondary)">
+                  <div class="sch-time">9:00 AM</div>
+                  <div class="sch-name">Web Development</div>
+                  <span class="sch-badge live-badge">Live</span>
+                </div>
+                <div class="sch-row">
+                  <div class="sch-time">11:00 AM</div>
+                  <div class="sch-name">Python Lab</div>
+                  <span class="sch-badge next-badge">Next</span>
+                </div>
+                <div class="sch-row">
+                  <div class="sch-time">2:00 PM</div>
+                  <div class="sch-name">UI/UX Workshop</div>
+                  <span class="sch-room">Room 3B</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div class="card-title">Announcements</div>
+                <div class="card-link">All</div>
+              </div>
+              <div class="announce">
+                <div class="ann-item">
+                  <div class="ann-dot" style="background:#E24B4A"></div>
+                  <div>
+                    <div class="ann-text">Mid-term exams start May 5 — check schedule</div>
+                    <div class="ann-date">Today</div>
+                  </div>
+                </div>
+                <div class="ann-item">
+                  <div class="ann-dot" style="background:#1D9E75"></div>
+                  <div>
+                    <div class="ann-text">New Python assignments uploaded by Sir Bilal</div>
+                    <div class="ann-date">Yesterday</div>
+                  </div>
+                </div>
+                <div class="ann-item">
+                  <div class="ann-dot" style="background:#378ADD"></div>
+                  <div>
+                    <div class="ann-text">Holiday on April 23 — no classes</div>
+                    <div class="ann-date">Apr 17</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">Attendance Summary</div>
+            <div class="card-link" onclick="switchPage('attendance')">Details</div>
+          </div>
+          <div class="attend-list">
+            <div class="attend-row">
+              <div class="attend-name" style="width:130px;font-size:12px">Web Development</div>
+              <div class="attend-bar-wrap"><div class="attend-fill good" style="width:92%"></div></div>
+              <div class="attend-pct good-t">92%</div>
+            </div>
+            <div class="attend-row">
+              <div class="attend-name" style="width:130px;font-size:12px">Python Programming</div>
+              <div class="attend-bar-wrap"><div class="attend-fill good" style="width:88%"></div></div>
+              <div class="attend-pct good-t">88%</div>
+            </div>
+            <div class="attend-row">
+              <div class="attend-name" style="width:130px;font-size:12px">UI/UX Design</div>
+              <div class="attend-bar-wrap"><div class="attend-fill warn" style="width:75%"></div></div>
+              <div class="attend-pct warn-t">75%</div>
+            </div>
+            <div class="attend-row">
+              <div class="attend-name" style="width:130px;font-size:12px">Database Systems</div>
+              <div class="attend-bar-wrap"><div class="attend-fill bad" style="width:62%"></div></div>
+              <div class="attend-pct bad-t">62%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COURSES PAGE (hidden) -->
+      <div id="page-courses" style="display:none">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+          <div class="card" style="cursor:pointer">
+            <div style="display:flex;gap:12px;align-items:flex-start">
+              <div class="course-icon ci-green" style="width:40px;height:40px;font-size:13px">WD</div>
+              <div style="flex:1">
+                <div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Web Development</div>
+                <div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px">Sir Hassan Ali • 24 Classes</div>
+                <div style="margin-top:10px"><div class="progress-bar"><div class="progress-fill" style="width:72%"></div></div><div style="font-size:11px;color:var(--color-text-secondary);margin-top:4px">17 / 24 classes completed</div></div>
+                <div style="display:flex;gap:6px;margin-top:10px"><span style="font-size:11px;padding:2px 8px;background:#E1F5EE;color:#0F6E56;border-radius:10px">HTML/CSS</span><span style="font-size:11px;padding:2px 8px;background:#E1F5EE;color:#0F6E56;border-radius:10px">JavaScript</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="cursor:pointer">
+            <div style="display:flex;gap:12px;align-items:flex-start">
+              <div class="course-icon ci-purple" style="width:40px;height:40px;font-size:13px">PY</div>
+              <div style="flex:1">
+                <div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Python Programming</div>
+                <div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px">Sir Bilal Raza • 20 Classes</div>
+                <div style="margin-top:10px"><div class="progress-bar"><div class="progress-fill" style="width:58%;background:#7F77DD"></div></div><div style="font-size:11px;color:var(--color-text-secondary);margin-top:4px">12 / 20 classes completed</div></div>
+                <div style="display:flex;gap:6px;margin-top:10px"><span style="font-size:11px;padding:2px 8px;background:#EEEDFE;color:#534AB7;border-radius:10px">OOP</span><span style="font-size:11px;padding:2px 8px;background:#EEEDFE;color:#534AB7;border-radius:10px">Django</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="cursor:pointer">
+            <div style="display:flex;gap:12px;align-items:flex-start">
+              <div class="course-icon ci-blue" style="width:40px;height:40px;font-size:13px">UI</div>
+              <div style="flex:1">
+                <div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">UI/UX Design</div>
+                <div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px">Ma'am Sana Mirza • 16 Classes</div>
+                <div style="margin-top:10px"><div class="progress-bar"><div class="progress-fill" style="width:85%;background:#378ADD"></div></div><div style="font-size:11px;color:var(--color-text-secondary);margin-top:4px">14 / 16 classes completed</div></div>
+                <div style="display:flex;gap:6px;margin-top:10px"><span style="font-size:11px;padding:2px 8px;background:#E6F1FB;color:#185FA5;border-radius:10px">Figma</span><span style="font-size:11px;padding:2px 8px;background:#E6F1FB;color:#185FA5;border-radius:10px">Wireframes</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="cursor:pointer">
+            <div style="display:flex;gap:12px;align-items:flex-start">
+              <div class="course-icon ci-amber" style="width:40px;height:40px;font-size:13px">DB</div>
+              <div style="flex:1">
+                <div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Database Systems</div>
+                <div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px">Sir Kamran Sheikh • 18 Classes</div>
+                <div style="margin-top:10px"><div class="progress-bar"><div class="progress-fill" style="width:45%;background:#EF9F27"></div></div><div style="font-size:11px;color:var(--color-text-secondary);margin-top:4px">8 / 18 classes completed</div></div>
+                <div style="display:flex;gap:6px;margin-top:10px"><span style="font-size:11px;padding:2px 8px;background:#FAEEDA;color:#854F0B;border-radius:10px">MySQL</span><span style="font-size:11px;padding:2px 8px;background:#FAEEDA;color:#854F0B;border-radius:10px">Queries</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ATTENDANCE PAGE (hidden) -->
+      <div id="page-attendance" style="display:none">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px">
+          <div class="stat-card"><div class="stat-label">Total Classes</div><div class="stat-val">78</div></div>
+          <div class="stat-card"><div class="stat-label">Present</div><div class="stat-val" style="color:#0F6E56">68</div></div>
+          <div class="stat-card"><div class="stat-label">Absent</div><div class="stat-val" style="color:#A32D2D">10</div></div>
+          <div class="stat-card"><div class="stat-label">Overall</div><div class="stat-val">87%</div></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div class="card-title">Course-wise Attendance</div></div>
+          <table style="width:100%;font-size:12px;border-collapse:collapse">
+            <thead><tr style="text-align:left;color:var(--color-text-secondary);border-bottom:0.5px solid var(--color-border-tertiary)"><th style="padding:8px 0;font-weight:500">Course</th><th style="padding:8px 0;font-weight:500">Present</th><th style="padding:8px 0;font-weight:500">Absent</th><th style="padding:8px 0;font-weight:500">Total</th><th style="padding:8px 0;font-weight:500">%</th><th style="padding:8px 0;font-weight:500">Status</th></tr></thead>
+            <tbody>
+              <tr style="border-bottom:0.5px solid var(--color-border-tertiary)"><td style="padding:10px 0;font-weight:500;color:var(--color-text-primary)">Web Development</td><td style="padding:10px 0;color:var(--color-text-secondary)">22</td><td style="padding:10px 0;color:var(--color-text-secondary)">2</td><td style="padding:10px 0;color:var(--color-text-secondary)">24</td><td style="padding:10px 0;color:#0F6E56;font-weight:500">92%</td><td style="padding:10px 0"><span style="background:#E1F5EE;color:#0F6E56;padding:2px 8px;border-radius:10px;font-size:10px">Good</span></td></tr>
+              <tr style="border-bottom:0.5px solid var(--color-border-tertiary)"><td style="padding:10px 0;font-weight:500;color:var(--color-text-primary)">Python Programming</td><td style="padding:10px 0;color:var(--color-text-secondary)">18</td><td style="padding:10px 0;color:var(--color-text-secondary)">2</td><td style="padding:10px 0;color:var(--color-text-secondary)">20</td><td style="padding:10px 0;color:#0F6E56;font-weight:500">88%</td><td style="padding:10px 0"><span style="background:#E1F5EE;color:#0F6E56;padding:2px 8px;border-radius:10px;font-size:10px">Good</span></td></tr>
+              <tr style="border-bottom:0.5px solid var(--color-border-tertiary)"><td style="padding:10px 0;font-weight:500;color:var(--color-text-primary)">UI/UX Design</td><td style="padding:10px 0;color:var(--color-text-secondary)">12</td><td style="padding:10px 0;color:var(--color-text-secondary)">4</td><td style="padding:10px 0;color:var(--color-text-secondary)">16</td><td style="padding:10px 0;color:#854F0B;font-weight:500">75%</td><td style="padding:10px 0"><span style="background:#FAEEDA;color:#854F0B;padding:2px 8px;border-radius:10px;font-size:10px">Warning</span></td></tr>
+              <tr><td style="padding:10px 0;font-weight:500;color:var(--color-text-primary)">Database Systems</td><td style="padding:10px 0;color:var(--color-text-secondary)">11</td><td style="padding:10px 0;color:var(--color-text-secondary)">7</td><td style="padding:10px 0;color:var(--color-text-secondary)">18</td><td style="padding:10px 0;color:#A32D2D;font-weight:500">62%</td><td style="padding:10px 0"><span style="background:#FCEBEB;color:#A32D2D;padding:2px 8px;border-radius:10px;font-size:10px">Low</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- RESULTS PAGE (hidden) -->
+      <div id="page-results" style="display:none">
+        <div class="card" style="margin-bottom:16px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+            <div class="card-title">Semester 2 Results</div>
+            <span style="font-size:11px;padding:3px 10px;background:#E1F5EE;color:#0F6E56;border-radius:10px">CGPA: 3.6</span>
+          </div>
+          <table style="width:100%;font-size:12px;border-collapse:collapse">
+            <thead><tr style="text-align:left;color:var(--color-text-secondary);border-bottom:0.5px solid var(--color-border-tertiary)"><th style="padding:8px 0;font-weight:500">Course</th><th style="padding:8px 0;font-weight:500">Mid (30)</th><th style="padding:8px 0;font-weight:500">Assignments (20)</th><th style="padding:8px 0;font-weight:500">Final (50)</th><th style="padding:8px 0;font-weight:500">Total</th><th style="padding:8px 0;font-weight:500">Grade</th></tr></thead>
+            <tbody>
+              <tr style="border-bottom:0.5px solid var(--color-border-tertiary)"><td style="padding:10px 0;font-weight:500">Web Development</td><td style="padding:10px 0;color:var(--color-text-secondary)">26</td><td style="padding:10px 0;color:var(--color-text-secondary)">18</td><td style="padding:10px 0;color:var(--color-text-secondary)">44</td><td style="padding:10px 0;font-weight:500">88</td><td style="padding:10px 0"><span style="background:#E1F5EE;color:#0F6E56;padding:2px 8px;border-radius:10px;font-size:10px">A</span></td></tr>
+              <tr style="border-bottom:0.5px solid var(--color-border-tertiary)"><td style="padding:10px 0;font-weight:500">Python</td><td style="padding:10px 0;color:var(--color-text-secondary)">24</td><td style="padding:10px 0;color:var(--color-text-secondary)">16</td><td style="padding:10px 0;color:var(--color-text-secondary)">40</td><td style="padding:10px 0;font-weight:500">80</td><td style="padding:10px 0"><span style="background:#E6F1FB;color:#185FA5;padding:2px 8px;border-radius:10px;font-size:10px">B+</span></td></tr>
+              <tr style="border-bottom:0.5px solid var(--color-border-tertiary)"><td style="padding:10px 0;font-weight:500">UI/UX Design</td><td style="padding:10px 0;color:var(--color-text-secondary)">28</td><td style="padding:10px 0;color:var(--color-text-secondary)">19</td><td style="padding:10px 0;color:var(--color-text-secondary)">46</td><td style="padding:10px 0;font-weight:500">93</td><td style="padding:10px 0"><span style="background:#E1F5EE;color:#0F6E56;padding:2px 8px;border-radius:10px;font-size:10px">A+</span></td></tr>
+              <tr><td style="padding:10px 0;font-weight:500">Database Systems</td><td style="padding:10px 0;color:var(--color-text-secondary)">—</td><td style="padding:10px 0;color:var(--color-text-secondary)">—</td><td style="padding:10px 0;color:var(--color-text-secondary)">—</td><td style="padding:10px 0;color:var(--color-text-secondary)">Ongoing</td><td style="padding:10px 0"><span style="background:#FAEEDA;color:#854F0B;padding:2px 8px;border-radius:10px;font-size:10px">—</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ASSIGNMENTS PAGE (hidden) -->
+      <div id="page-assignments" style="display:none">
+        <div style="display:flex;flex-direction:column;gap:10px">
+          <div class="card" style="border-left:3px solid #E24B4A;border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+              <div><div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">Responsive Portfolio Website</div><div style="font-size:11px;color:var(--color-text-secondary);margin-top:3px">Web Development • Sir Hassan</div><div style="font-size:12px;color:var(--color-text-secondary);margin-top:8px">Build a fully responsive portfolio using HTML, CSS, and JavaScript with at least 4 sections.</div></div>
+              <div style="text-align:right;flex-shrink:0;margin-left:16px"><span style="font-size:10px;padding:2px 8px;background:#FCEBEB;color:#A32D2D;border-radius:10px">Due Today</span><div style="font-size:11px;color:var(--color-text-secondary);margin-top:6px">April 19, 2026</div></div>
+            </div>
+          </div>
+          <div class="card" style="border-left:3px solid #EF9F27;border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+              <div><div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">OOP Concepts in Python</div><div style="font-size:11px;color:var(--color-text-secondary);margin-top:3px">Python Programming • Sir Bilal</div><div style="font-size:12px;color:var(--color-text-secondary);margin-top:8px">Implement a Library Management System using classes, inheritance, and encapsulation.</div></div>
+              <div style="text-align:right;flex-shrink:0;margin-left:16px"><span style="font-size:10px;padding:2px 8px;background:#FAEEDA;color:#854F0B;border-radius:10px">3 days left</span><div style="font-size:11px;color:var(--color-text-secondary);margin-top:6px">April 22, 2026</div></div>
+            </div>
+          </div>
+          <div class="card" style="border-left:3px solid #1D9E75;border-radius:0 var(--border-radius-lg) var(--border-radius-lg) 0">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+              <div><div style="font-size:13px;font-weight:500;color:var(--color-text-primary)">App Wireframes — E-Commerce</div><div style="font-size:11px;color:var(--color-text-secondary);margin-top:3px">UI/UX Design • Ma'am Sana</div><div style="font-size:12px;color:var(--color-text-secondary);margin-top:8px">Design 10 screens for an e-commerce mobile app in Figma with proper component usage.</div></div>
+              <div style="text-align:right;flex-shrink:0;margin-left:16px"><span style="font-size:10px;padding:2px 8px;background:#E1F5EE;color:#0F6E56;border-radius:10px">Submitted</span><div style="font-size:11px;color:var(--color-text-secondary);margin-top:6px">April 16, 2026</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const pages=['dashboard','courses','attendance','results','assignments'];
+const titles={dashboard:'Dashboard',courses:'My Courses',attendance:'Attendance',results:'Results',assignments:'Assignments'};
+const navItems=document.querySelectorAll('.nav-item');
+function switchPage(name){
+  pages.forEach(p=>{
+    const el=document.getElementById('page-'+p);
+    if(el) el.style.display=p===name?'block':'none';
+  });
+  document.getElementById('page-title').textContent=titles[name]||name;
+  navItems.forEach((item,i)=>{
+    const txt=item.textContent.trim().toLowerCase();
+    item.classList.toggle('active',txt===name||(name==='dashboard'&&txt==='dashboard'));
+  });
+}
+navItems.forEach(item=>{
+  item.addEventListener('click',function(){
+    const txt=this.textContent.trim().toLowerCase();
+    if(txt==='dashboard')switchPage('dashboard');
+    else if(txt==='my courses')switchPage('courses');
+    else if(txt==='attendance')switchPage('attendance');
+    else if(txt==='results')switchPage('results');
+    else if(txt==='assignments')switchPage('assignments');
+  });
+});
+</script>
